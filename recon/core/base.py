@@ -4,7 +4,7 @@ from datetime import datetime
 from pathlib import Path
 from urllib.parse import urljoin
 import errno
-from importlib.machinery import SourceFileLoader
+from importlib.util import module_from_spec, spec_from_file_location
 import json
 import os
 import random
@@ -464,10 +464,12 @@ class Recon(framework.Framework):
         mod_dispname = '/'.join(re.split('/modules/', dirpath)[-1].split('/') + [mod_name])
         mod_loadname = mod_dispname.replace('/', '_')
         mod_loadpath = os.path.join(dirpath, filename)
-        mod_file = open(mod_loadpath)
         try:
             # import the module into memory
-            mod = SourceFileLoader(mod_loadname, mod_loadpath).load_module()
+            spec = spec_from_file_location(mod_loadname, mod_loadpath)
+            mod = module_from_spec(spec)
+            sys.modules[mod_loadname] = mod
+            spec.loader.exec_module(mod)
             __import__(mod_loadname)
             # add the module to the framework's loaded modules
             self._loaded_modules[mod_dispname] = sys.modules[mod_loadname].Module(mod_dispname)
