@@ -1209,7 +1209,7 @@ class Framework(cmd.Cmd):
             return
         if os.path.exists(params):
             # works even when called before Recon.start due
-            # to stdin waiting for the iteractive prompt
+            # to stdin waiting for the interactive prompt
             sys.stdin = open(params)
             Framework._script = 1
         else:

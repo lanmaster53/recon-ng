@@ -19,7 +19,7 @@ def parse_name(s):
         # preserve initials
         if re.search(r'^\w\.$', elements[i]):
             elements[i] = elements[i][:-1]
-        # remove unecessary prefixes and suffixes
+        # remove unnecessary prefixes and suffixes
         elif re.search(r'(?:\.|^the$|^jr$|^sr$|^I{2,3}$)', elements[i], re.IGNORECASE):
             continue
         names.append(elements[i])
